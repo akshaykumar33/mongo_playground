@@ -75,30 +75,27 @@
 
 @layer base {
     :root {
-        /* Vision Friendly Light Mode */
-        --background: oklch(0.985 0 0);
-        /* Slightly off-white to reduce glare */
-        --foreground: oklch(0.2 0.02 260);
-        /* Softer charcoal/slate */
-        --card: oklch(1 0 0);
+        /* Light: deep green on a cool mint white */
+        --background: oklch(0.975 0.012 165);
+        --foreground: oklch(0.24 0.035 170);
+        --card: oklch(0.993 0.004 165);
         --card-foreground: oklch(0.2 0.02 260);
         --popover: oklch(1 0 0);
         --popover-foreground: oklch(0.2 0.02 260);
-        --primary: oklch(0.45 0.15 260);
-        /* Readable Blue, less neon */
+        --primary: oklch(0.45 0.105 163);
         --primary-foreground: oklch(0.98 0 0);
-        --secondary: oklch(0.96 0 0);
+        --secondary: oklch(0.94 0.018 165);
         --secondary-foreground: oklch(0.2 0.02 260);
         --muted: oklch(0.95 0 0);
-        --muted-foreground: oklch(0.5 0 0);
+        --muted-foreground: oklch(0.44 0.03 170);
         --accent: oklch(0.95 0 0);
         --accent-foreground: oklch(0.2 0.02 260);
         --destructive: oklch(0.6 0.2 25);
         --destructive-foreground: oklch(0.98 0 0);
-        --border: oklch(0.9 0 0);
+        --border: oklch(0.88 0.02 165);
         --input: oklch(0.9 0 0);
-        --ring: oklch(0.45 0.15 260);
-        --radius: 0.5rem;
+        --ring: oklch(0.45 0.105 163);
+        --radius: 0.75rem;
         --chart-1: oklch(0.65 0.2 20);
         --chart-2: oklch(0.6 0.2 170);
         --chart-3: oklch(0.5 0.2 250);
@@ -108,14 +105,14 @@
 }
 
 .dark {
-    --background: oklch(0.145 0 0);
+    --background: oklch(0.19 0.025 170);
     --foreground: oklch(0.985 0 0);
-    --card: oklch(0.205 0 0);
+    --card: oklch(0.24 0.03 170);
     --card-foreground: oklch(0.985 0 0);
     --popover: oklch(0.205 0 0);
     --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.922 0 0);
-    --primary-foreground: oklch(0.205 0 0);
+    --primary: oklch(0.8 0.15 160);
+    --primary-foreground: oklch(0.2 0.04 170);
     --secondary: oklch(0.269 0 0);
     --secondary-foreground: oklch(0.985 0 0);
     --muted: oklch(0.269 0 0);
@@ -349,5 +346,6 @@
 
     body {
         @apply bg-background text-foreground;
+        font-family: var(--font-geist-sans), system-ui, sans-serif;
     }
 }
