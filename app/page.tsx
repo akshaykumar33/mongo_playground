@@ -2,13 +2,19 @@
 
 import { useState, useEffect } from "react"
 import { Button } from "@/components/ui/button"
-import { motion } from "framer-motion"
-import { ArrowRight, Database, Trophy, Zap, Github, Menu } from "lucide-react"
+import { QueryDemo } from "@/components/query-demo"
+import { Database, Trophy, Zap, Github, Menu } from "lucide-react"
 import Link from "next/link"
 import { ModeToggle } from "@/components/mode-toggle"
 import { ThemeCustomizer } from "@/components/theme-customizer"
 import { Sheet, SheetContent, SheetTrigger, SheetHeader, SheetTitle } from "@/components/ui/sheet"
 import { useMediaQuery } from "@/hooks/use-media-query"
+
+const features = [
+  { icon: Database, title: "Runs in your browser", desc: "Find, aggregate and count over sample users, products and orders. Nothing to install.", look: "bg-[#00684a] text-[#f4fffa] md:col-span-4" },
+  { icon: Zap, title: "Checked straight away", desc: "Your result is compared with the expected answer.", look: "bg-[#c5eed9] text-[#06342a] md:col-span-2" },
+  { icon: Trophy, title: "Points and streaks", desc: "Earn points, keep a daily streak and open new levels as you improve.", look: "bg-card text-card-foreground border border-border md:col-span-6 md:min-h-[190px]" },
+]
 
 export default function Home() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
@@ -21,13 +27,13 @@ export default function Home() {
   }, [isDesktop])
 
   return (
-    <div className="min-h-screen flex flex-col bg-background text-foreground overflow-hidden selection:bg-primary/20 p-3 md:p-6">
+    <div className="min-h-screen flex flex-col bg-background text-foreground overflow-hidden selection:bg-primary/20 ">
       
       {/* Floating Main Container */}
       <div className="flex-1 flex flex-col  overflow-hidden relative">
 
       {/* Navigation */}
-      <nav className="w-full z-50 px-6 py-4 flex items-center justify-between backdrop-blur-sm bg-background/20 sticky top-0">
+      <nav className="w-full z-50 mx-auto h-[72px] max-w-[1400px] px-4 sm:px-8 flex items-center justify-between">
         <div className="font-bold text-xl tracking-tight flex items-center gap-2">
             <Database className="w-6 h-6 text-primary" />
             <span>Mongo<span className="text-primary">Playground</span></span>
@@ -89,94 +95,38 @@ export default function Home() {
         </div>
       </nav>
 
-      {/* Hero Section */}
-      <main className="flex-1 flex flex-col items-center justify-center relative px-4">
-        {/* Abstract Background */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-            <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-[128px] animate-pulse" />
-            <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-secondary/30 rounded-full blur-[128px]" />
-        </div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="z-10 text-center space-y-6 max-w-4xl"
-        >
-          <div className="inline-flex items-center space-x-2 bg-muted/50 border border-border rounded-full px-4 py-1.5 text-sm text-muted-foreground backdrop-blur-sm">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
-            </span>
-            <span>v1.0 Public Beta</span>
-          </div>
-          
-          <h1 className="text-5xl md:text-8xl font-black tracking-tighter">
-            Master <span className="text-primary block md:inline">MongoDB</span>
-          </h1>
-          
-          <p className="text-xl md:text-2xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            The ultimate interactive playground. clear challenges, instant feedback, and gamified progress.
-          </p>
-
-          <motion.div
-             initial={{ opacity: 0, y: 20 }}
-             animate={{ opacity: 1, y: 0 }}
-             transition={{ duration: 0.8, delay: 0.2 }}
-             className="flex flex-col sm:flex-row gap-4 justify-center pt-8"
-          >
-            <Link href="/levels">
-                <Button size="lg" className="h-14 px-8 text-lg rounded-full shadow-lg shadow-primary/20 hover:shadow-primary/40 transition-all">
-                Start Coding
-                <ArrowRight className="ml-2 w-5 h-5" />
-                </Button>
-            </Link>
-            <Button variant="outline" size="lg" className="h-14 px-8 text-lg rounded-full backdrop-blur-sm bg-background/50">
-                View Leaderboard
+      <main className="flex-1">
+        <section className="mx-auto grid max-w-[1400px] items-center gap-10 px-4 py-8 sm:px-8 lg:min-h-[calc(100dvh-72px)] lg:grid-cols-[5fr_6fr] lg:gap-16">
+          <div>
+            <h1 className="text-5xl font-bold leading-[1.02] tracking-[-0.04em] text-balance sm:text-6xl xl:text-7xl">
+              Learn MongoDB by running it
+            </h1>
+            <p className="mt-6 max-w-[40ch] text-lg leading-relaxed text-muted-foreground">
+              Write real queries against sample data and see straight away whether your answer is right.
+            </p>
+            <Button size="lg" className="mt-8 h-14 rounded-full px-9 text-lg" asChild>
+              <Link href="/levels">Start coding</Link>
             </Button>
-          </motion.div>
-        </motion.div>
+          </div>
+          <QueryDemo />
+        </section>
 
-        {/* Features Grid */}
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-          className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-24 max-w-5xl w-full z-10"
-        >
-          {[
-            {
-              icon: Database,
-              title: "Real Interactions",
-              desc: "Execute queries against a live in-memory database engine.",
-            },
-            {
-              icon: Zap,
-              title: "Instant Feedback",
-              desc: "Get immediate results and validation for your solutions.",
-            },
-            {
-              icon: Trophy,
-              title: "Gamified Learning",
-              desc: "Earn XP, complete daily streaks, and unlock new levels.",
-            },
-          ].map((feature, i) => (
-            <div
-              key={i}
-              className="group p-8  bg-card/50 backdrop-blur-md hover:bg-card transition-all duration-300 hover:-translate-y-1"
-            >
-              <div className="p-3 w-fit rounded-xl bg-primary/10 mb-6 group-hover:bg-primary/20 transition-colors">
-                  <feature.icon className="w-8 h-8 text-primary group-hover:scale-110 transition-transform duration-300" />
-              </div>
-              <h3 className="text-xl font-bold mb-3">{feature.title}</h3>
-              <p className="text-muted-foreground leading-relaxed">{feature.desc}</p>
-            </div>
-          ))}
-        </motion.div>
+        <section className="mx-auto max-w-[1400px] px-4 pb-24 pt-8 sm:px-8">
+          <h2 className="max-w-[18ch] text-3xl font-bold tracking-[-0.03em] sm:text-5xl">From the first find to full pipelines</h2>
+          <ul className="mt-10 grid gap-3.5 md:grid-cols-6">
+            {features.map((feature) => (
+              <li key={feature.title} className={`flex min-h-[230px] flex-col justify-end rounded-3xl p-7 ${feature.look}`}>
+                <feature.icon className="mb-auto h-8 w-8" aria-hidden="true" />
+                <h3 className="mt-10 text-2xl font-bold tracking-tight">{feature.title}</h3>
+                <p className="mt-2 max-w-[44ch] leading-relaxed">{feature.desc}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
       </main>
 
-     <footer className="w-full py-6 text-center text-sm text-muted-foreground border-t border-border/50 bg-background/50 mt-2 backdrop-blur">
-          <p>© 2024 Mongo Playground. Built for developers.</p>
+     <footer className="border-t border-border px-4 py-8 text-center text-sm text-muted-foreground">
+          <p>© 2026 Mongo Playground</p>
        </footer>
        </div>
     </div>
